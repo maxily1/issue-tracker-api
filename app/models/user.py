@@ -12,6 +12,16 @@ class User(TimestampMixin, Base):
     email: Mapped[str] = mapped_column(String(255), unique=True, index=True, nullable=False)
     name: Mapped[str] = mapped_column(String(120), nullable=False)
     password_hash: Mapped[str] = mapped_column(String(255), nullable=False)
-    created_at: Mapped[DateTime] = mapped_column(TimestampMixin)
 
-    
+    # Relationships (resolved once Issue/Comment exist)
+    reported_issues: Mapped[List["Issue"]] = relationship(
+        back_populates="reporter",
+        foreign_keys="Issue.reporter_id",
+    )
+    assigned_issues: Mapped[List["Issue"]] = relationship(
+        back_populates="assignee",
+        foreign_keys="Issue.assignee_id",
+    )
+    comments: Mapped[List["Comment"]] = relationship(
+        back_populates="author",
+    )
