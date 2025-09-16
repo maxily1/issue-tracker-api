@@ -5,3 +5,10 @@ from sqlalchemy.orm import Mapped, mapped_column, relationship
 # import Base and TimestampMixin
 from app.models.base import Base
 
+class Projects(Base):
+    __tablename__ = "projects"
+
+    id: Mapped[int] = mapped_column(primary_key=True, index=True)
+    name: Mapped[str] = mapped_column(String(255), nullable=False, index=True)
+    key: Mapped[str] = mapped_column(String(255), unique=True, nullable=False)
+    description: Mapped[str] = mapped_column(String(255))
