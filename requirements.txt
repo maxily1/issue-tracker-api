@@ -1,0 +1,8 @@
+fastapi[standard]
+pydantic
+sqlalchemy
+alembic
+psycopg[binary]
+python-jose[cryptography]
+passlib[bcrypt]
+httpx
